@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+## 2.5.2 — 2026-11-29
 - Add per-bar gradients, rainbows, color cycles and individual LED colors with matching PixelIt firmware.
 
 ## 2.5.1 — 2026-11-27
