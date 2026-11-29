@@ -9,7 +9,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import service
 
 from .const import DOMAIN
-from .content import GRADIENT_DIRECTIONS
+from .content import BAR_COORDINATES, GRADIENT_DIRECTIONS, MAX_BARS
 from .screens import duration_seconds
 from .transitions import TRANSITION_OPTIONS, TRANSITIONS
 
@@ -43,6 +43,13 @@ def scroll_delay_ms(value):
     return int(value)
 
 
+def bar_coordinate(value):
+    """Use the firmware's signed 16-bit coordinate range."""
+    if type(value) is not int or not -32768 <= value <= 32767:
+        raise vol.Invalid("Bar coordinates must be signed 16-bit integers")
+    return value
+
+
 NAME = vol.All(cv.string, vol.Length(min=1, max=64))
 ICON_FIELDS = {
     vol.Optional("icon"): vol.All(int, vol.Range(min=1, max=2**31 - 1)),
@@ -57,24 +64,41 @@ TRANSITION_FIELDS = {
     vol.Optional("transition_bitmap"): vol.All(int, vol.Range(min=1, max=2**31 - 1)),
 }
 HEX_COLOR = vol.All(str, vol.Match(r"^#[0-9A-Fa-f]{6}$"))
-TEXT_FIELDS = {
-    vol.Optional("color", default="#FFFFFF"): HEX_COLOR,
+COLOR_EFFECT_FIELDS = {
     vol.Optional("gradient_end"): HEX_COLOR,
     vol.Optional("gradient_direction"): vol.In(GRADIENT_DIRECTIONS),
     vol.Optional("gradient_cycle_ms"): gradient_cycle_ms,
     vol.Optional("rainbow"): cv.boolean,
-    vol.Optional("character_colors"): vol.All(
-        list, vol.Length(max=64), [vol.Any(None, HEX_COLOR)]
-    ),
+}
+COLOR_OVERRIDES = vol.All(list, vol.Length(max=64), [vol.Any(None, HEX_COLOR)])
+TEXT_FIELDS = {
+    vol.Optional("color", default="#FFFFFF"): HEX_COLOR,
+    **COLOR_EFFECT_FIELDS,
+    vol.Optional("character_colors"): COLOR_OVERRIDES,
     vol.Optional("scroll", default="auto"): vol.In(["auto", "always", "off"]),
     vol.Optional("scroll_delay"): scroll_delay_ms,
     vol.Optional("large_font", default=False): cv.boolean,
     vol.Optional("center", default=True): cv.boolean,
 }
+BARS = vol.All(
+    list,
+    vol.Length(min=1, max=MAX_BARS),
+    [
+        {
+            vol.Required("position"): {
+                vol.Required(key): bar_coordinate for key in BAR_COORDINATES
+            },
+            vol.Optional("color"): HEX_COLOR,
+            **COLOR_EFFECT_FIELDS,
+            vol.Optional("pixel_colors"): COLOR_OVERRIDES,
+        }
+    ],
+)
 CONTENT_FIELDS = {
     **TRANSITION_FIELDS,
     **ICON_FIELDS,
     **TEXT_FIELDS,
+    vol.Optional("bars"): BARS,
     vol.Exclusive("message", "content"): vol.All(cv.string, vol.Length(min=1, max=255)),
     vol.Exclusive("screen", "content"): dict,
     vol.Optional("clock", default=False): cv.boolean,
@@ -83,6 +107,7 @@ MESSAGE_FIELDS = {
     **TRANSITION_FIELDS,
     **ICON_FIELDS,
     **TEXT_FIELDS,
+    vol.Optional("bars"): BARS,
     vol.Required("message"): vol.All(cv.string, vol.Length(min=1, max=255)),
     vol.Optional("protection_duration", default=0): lambda value: seconds(
         value, allow_zero=True

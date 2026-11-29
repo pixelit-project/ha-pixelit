@@ -246,6 +246,10 @@
           "name": "Gradient cycle",
           "description": "Milliseconds per cycle for a moving gradient or rainbow. Leave blank for static colors. Requires PixelIt 3.2.0-beta.1 or newer."
         },
+        "bars": {
+          "name": "Bars (YAML)",
+          "description": "List of up to 32 bars. Each bar needs position (x, y, x2, y2) and can set color, gradient_end, rainbow, gradient_direction, gradient_cycle_ms and pixel_colors."
+        },
         "character_colors": {
           "name": "Character colors (YAML)",
           "description": "List of up to 64 colors in #RRGGBB format. Spaces count. Use null to keep the existing text color at that position. Requires PixelIt 3.2.0-beta.0 or newer."
@@ -254,6 +258,9 @@
       "sections": {
         "text_options": {
           "name": "Text appearance"
+        },
+        "bar_options": {
+          "name": "Bar effects"
         },
         "advanced_options": {
           "name": "Advanced"
@@ -354,6 +361,10 @@
           "name": "Gradient cycle",
           "description": "Milliseconds per cycle for a moving gradient or rainbow. Leave blank for static colors. Requires PixelIt 3.2.0-beta.1 or newer."
         },
+        "bars": {
+          "name": "Bars (YAML)",
+          "description": "List of up to 32 bars. Each bar needs position (x, y, x2, y2) and can set color, gradient_end, rainbow, gradient_direction, gradient_cycle_ms and pixel_colors."
+        },
         "character_colors": {
           "name": "Character colors (YAML)",
           "description": "List of up to 64 colors in #RRGGBB format. Spaces count. Use null to keep the existing text color at that position. Requires PixelIt 3.2.0-beta.0 or newer."
@@ -362,6 +373,9 @@
       "sections": {
         "text_options": {
           "name": "Text appearance"
+        },
+        "bar_options": {
+          "name": "Bar effects"
         },
         "advanced_options": {
           "name": "Advanced"
@@ -478,6 +492,10 @@
           "name": "Gradient cycle",
           "description": "Milliseconds per cycle for a moving gradient or rainbow. Leave blank for static colors. Requires PixelIt 3.2.0-beta.1 or newer."
         },
+        "bars": {
+          "name": "Bars (YAML)",
+          "description": "List of up to 32 bars. Each bar needs position (x, y, x2, y2) and can set color, gradient_end, rainbow, gradient_direction, gradient_cycle_ms and pixel_colors."
+        },
         "character_colors": {
           "name": "Character colors (YAML)",
           "description": "List of up to 64 colors in #RRGGBB format. Spaces count. Use null to keep the existing text color at that position. Requires PixelIt 3.2.0-beta.0 or newer."
@@ -486,6 +504,9 @@
       "sections": {
         "text_options": {
           "name": "Text appearance"
+        },
+        "bar_options": {
+          "name": "Bar effects"
         },
         "advanced_options": {
           "name": "Advanced"

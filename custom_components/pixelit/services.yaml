@@ -135,6 +135,13 @@ show_message:
               min: 1
               max: 2147483647
               mode: box
+    bar_options:
+      collapsed: true
+      fields:
+        bars:
+          example: '[{"position":{"x":0,"y":7,"x2":31,"y2":7},"color":"#FF0000","gradient_end":"#0000FF","gradient_cycle_ms":2400}]'
+          selector:
+            object: null
     advanced_options:
       collapsed: true
       fields:
@@ -301,6 +308,13 @@ set_screen:
               min: 1
               max: 2147483647
               mode: box
+    bar_options:
+      collapsed: true
+      fields:
+        bars:
+          example: '[{"position":{"x":0,"y":7,"x2":31,"y2":7},"color":"#FF0000","gradient_end":"#0000FF","gradient_cycle_ms":2400}]'
+          selector:
+            object: null
     advanced_options:
       collapsed: true
       fields:
@@ -481,6 +495,13 @@ show_alert:
               min: 1
               max: 2147483647
               mode: box
+    bar_options:
+      collapsed: true
+      fields:
+        bars:
+          example: '[{"position":{"x":0,"y":7,"x2":31,"y2":7},"color":"#FF0000","gradient_end":"#0000FF","gradient_cycle_ms":2400}]'
+          selector:
+            object: null
     advanced_options:
       collapsed: true
       fields:

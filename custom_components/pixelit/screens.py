@@ -12,6 +12,7 @@ from copy import deepcopy
 
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
+from .content import BAR_COORDINATES, GRADIENT_DIRECTIONS, MAX_BARS
 from .transitions import TRANSITIONS
 
 _LOGGER = logging.getLogger(__name__)
@@ -44,6 +45,58 @@ def encode_screen_command(screen: dict, duration: int) -> str:
     )
 
 
+def is_hex_color(value) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value) is not None
+
+
+def validate_bar(bar) -> None:
+    """Validate raw screen bars as well as action-generated bars."""
+    if not isinstance(bar, dict):
+        raise ServiceValidationError("Each bar must be an object")
+    position = bar.get("position")
+    if (
+        not isinstance(position, dict)
+        or set(position) != set(BAR_COORDINATES)
+        or any(type(v) is not int or not -32768 <= v <= 32767 for v in position.values())
+    ):
+        raise ServiceValidationError("Bars require integer position x, y, x2 and y2")
+    for key in ("hexColor", "gradientEnd"):
+        if key in bar and not is_hex_color(bar[key]):
+            raise ServiceValidationError(f"Bar {key} must use #RRGGBB")
+    if "color" in bar:
+        validate_rgb(bar["color"])
+    if (
+        "gradientDirection" in bar
+        and bar["gradientDirection"] not in GRADIENT_DIRECTIONS.values()
+    ):
+        raise ServiceValidationError("Unknown bar gradient direction")
+    if "rainbow" in bar and type(bar["rainbow"]) is not bool:
+        raise ServiceValidationError("Bar rainbow must be a boolean")
+    if "gradientCycleMs" in bar:
+        cycle = bar["gradientCycleMs"]
+        if type(cycle) is not int or not 250 <= cycle <= 60000:
+            raise ServiceValidationError("Bar color cycle must be 250–60000 ms")
+    if "pixelColors" in bar:
+        colors = bar["pixelColors"]
+        if (
+            not isinstance(colors, list)
+            or len(colors) > 64
+            or any(color is not None and not is_hex_color(color) for color in colors)
+        ):
+            raise ServiceValidationError(
+                "Bar pixelColors must contain up to 64 hex colors or null values"
+            )
+
+
+def validate_rgb(color) -> None:
+    if (
+        not isinstance(color, dict)
+        or set(color) != {"r", "g", "b"}
+        or any(type(v) is not int or not 0 <= v <= 255 for v in color.values())
+    ):
+        raise ServiceValidationError("RGB channels must be integers from 0 to 255")
+
+
 def validate_screen(screen: dict, width: int, height: int) -> dict:
     """Validate display-only payloads before storing or sending them."""
     if (
@@ -56,13 +109,16 @@ def validate_screen(screen: dict, width: int, height: int) -> dict:
             "bitmap",
             "bitmapAnimation",
             "switchAnimation",
+            "bar",
+            "bars",
         }
         or not any(
-            key in screen for key in ("text", "clock", "bitmap", "bitmapAnimation")
+            key in screen
+            for key in ("text", "clock", "bitmap", "bitmapAnimation", "bar", "bars")
         )
     ):
         raise ServiceValidationError(
-            "Screen must contain text, clock, bitmap or bitmapAnimation"
+            "Screen must contain text, clock, bitmap, bitmapAnimation, bar or bars"
         )
     screen = deepcopy(screen)
     if isinstance(screen.get("text"), dict):
@@ -77,7 +133,18 @@ def validate_screen(screen: dict, width: int, height: int) -> dict:
         raise ServiceValidationError(
             "Screen exceeds the ESP8266 WebSocket payload budget"
         )
+    if "bar" in screen:
+        validate_bar(screen["bar"])
+    if "bars" in screen:
+        bars = screen["bars"]
+        max_bars = MAX_BARS - ("bar" in screen)
+        if not isinstance(bars, list) or not 1 <= len(bars) <= max_bars:
+            raise ServiceValidationError(f"bars must be a list of 1–{max_bars} bars")
+        for bar in bars:
+            validate_bar(bar)
     for key, content in screen.items():
+        if key in ("bar", "bars"):
+            continue
         if not isinstance(content, dict):
             raise ServiceValidationError(f"{key} must be an object")
         position = content.get("position", {})
@@ -92,21 +159,10 @@ def validate_screen(screen: dict, width: int, height: int) -> dict:
             or not 1 <= len(text["textString"]) <= 255
         ):
             raise ServiceValidationError("Text must contain 1–255 characters")
-        if "hexColor" in text and (
-            not isinstance(text["hexColor"], str)
-            or not re.fullmatch(r"#[0-9a-fA-F]{6}", text["hexColor"])
-        ):
+        if "hexColor" in text and not is_hex_color(text["hexColor"]):
             raise ServiceValidationError("Text hexColor must use #RRGGBB")
-        if "color" in text and (
-            not isinstance(text["color"], dict)
-            or set(text["color"]) != {"r", "g", "b"}
-            or any(
-                type(v) is not int or not 0 <= v <= 255 for v in text["color"].values()
-            )
-        ):
-            raise ServiceValidationError(
-                "Text RGB channels must be integers from 0 to 255"
-            )
+        if "color" in text:
+            validate_rgb(text["color"])
         if (
             "scrollText" in text
             and type(text["scrollText"]) is not bool

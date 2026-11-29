@@ -81,6 +81,7 @@ class PixelItLight(LightEntity):
         rainbow: bool = False,
         character_colors: list[str | None] | None = None,
         scroll_delay: int | None = None,
+        bars: list[dict] | None = None,
     ) -> None:
         """Wake separately: firmware ignores content alongside sleepMode."""
         screen = build_screen(
@@ -96,6 +97,7 @@ class PixelItLight(LightEntity):
             gradient_cycle_ms=gradient_cycle_ms,
             rainbow=rainbow,
             character_colors=character_colors,
+            bars=bars,
         )
         screen = with_transition(screen, transition, transition_bitmap, color)
         await self._coordinator.player.async_show_message(
@@ -141,11 +143,13 @@ class PixelItLight(LightEntity):
         rainbow: bool = False,
         character_colors: list[str | None] | None = None,
         scroll_delay: int | None = None,
+        bars: list[dict] | None = None,
     ) -> None:
         if (
             show is not None
             and screen is None
             and message is None
+            and bars is None
             and not clock
             and icon is None
             and transition in (None, "none")
@@ -171,6 +175,7 @@ class PixelItLight(LightEntity):
             gradient_cycle_ms=gradient_cycle_ms,
             rainbow=rainbow,
             character_colors=character_colors,
+            bars=bars,
         )
         screen = with_transition(screen, transition, transition_bitmap, color)
         await self._coordinator.player.async_set_screen(
@@ -213,6 +218,7 @@ class PixelItLight(LightEntity):
         rainbow: bool = False,
         character_colors: list[str | None] | None = None,
         scroll_delay: int | None = None,
+        bars: list[dict] | None = None,
     ) -> None:
         screen = build_screen(
             screen=screen,
@@ -229,6 +235,7 @@ class PixelItLight(LightEntity):
             gradient_cycle_ms=gradient_cycle_ms,
             rainbow=rainbow,
             character_colors=character_colors,
+            bars=bars,
         )
         screen = with_transition(screen, transition, transition_bitmap, color)
         await self._coordinator.player.async_show_alert(

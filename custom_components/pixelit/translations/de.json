@@ -246,6 +246,10 @@
           "name": "Verlaufsdauer",
           "description": "Millisekunden pro Durchlauf eines bewegten Farbverlaufs oder Regenbogens. Für statische Farben leer lassen. Erfordert PixelIt 3.2.0-beta.1 oder neuer."
         },
+        "bars": {
+          "name": "Balken (YAML)",
+          "description": "Liste mit bis zu 32 Balken. Pro Balken position (x, y, x2, y2) und optional color, gradient_end, rainbow, gradient_direction, gradient_cycle_ms und pixel_colors angeben."
+        },
         "character_colors": {
           "name": "Farben pro Zeichen (YAML)",
           "description": "Bis zu 64 Farben als Liste im Format #RRGGBB. Leerzeichen zählen mit. null übernimmt die sonstige Textfarbe. Erfordert PixelIt 3.2.0-beta.0 oder neuer."
@@ -254,6 +258,9 @@
       "sections": {
         "text_options": {
           "name": "Textdarstellung"
+        },
+        "bar_options": {
+          "name": "Balkeneffekte"
         },
         "advanced_options": {
           "name": "Erweitert"
@@ -354,6 +361,10 @@
           "name": "Verlaufsdauer",
           "description": "Millisekunden pro Durchlauf eines bewegten Farbverlaufs oder Regenbogens. Für statische Farben leer lassen. Erfordert PixelIt 3.2.0-beta.1 oder neuer."
         },
+        "bars": {
+          "name": "Balken (YAML)",
+          "description": "Liste mit bis zu 32 Balken. Pro Balken position (x, y, x2, y2) und optional color, gradient_end, rainbow, gradient_direction, gradient_cycle_ms und pixel_colors angeben."
+        },
         "character_colors": {
           "name": "Farben pro Zeichen (YAML)",
           "description": "Bis zu 64 Farben als Liste im Format #RRGGBB. Leerzeichen zählen mit. null übernimmt die sonstige Textfarbe. Erfordert PixelIt 3.2.0-beta.0 oder neuer."
@@ -362,6 +373,9 @@
       "sections": {
         "text_options": {
           "name": "Textdarstellung"
+        },
+        "bar_options": {
+          "name": "Balkeneffekte"
         },
         "advanced_options": {
           "name": "Erweitert"
@@ -478,6 +492,10 @@
           "name": "Verlaufsdauer",
           "description": "Millisekunden pro Durchlauf eines bewegten Farbverlaufs oder Regenbogens. Für statische Farben leer lassen. Erfordert PixelIt 3.2.0-beta.1 oder neuer."
         },
+        "bars": {
+          "name": "Balken (YAML)",
+          "description": "Liste mit bis zu 32 Balken. Pro Balken position (x, y, x2, y2) und optional color, gradient_end, rainbow, gradient_direction, gradient_cycle_ms und pixel_colors angeben."
+        },
         "character_colors": {
           "name": "Farben pro Zeichen (YAML)",
           "description": "Bis zu 64 Farben als Liste im Format #RRGGBB. Leerzeichen zählen mit. null übernimmt die sonstige Textfarbe. Erfordert PixelIt 3.2.0-beta.0 oder neuer."
@@ -486,6 +504,9 @@
       "sections": {
         "text_options": {
           "name": "Textdarstellung"
+        },
+        "bar_options": {
+          "name": "Balkeneffekte"
         },
         "advanced_options": {
           "name": "Erweitert"

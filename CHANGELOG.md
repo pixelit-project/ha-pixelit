@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add per-bar gradients, rainbows, color cycles and individual LED colors with matching PixelIt firmware.
+
 ## 2.5.1 — 2026-11-27
 - (o0shojo0o) Add adjustable scroll speed to text actions.
 

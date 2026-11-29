@@ -380,6 +380,86 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
                     with self.assertRaises(vol.Invalid):
                         schema({**data, key: value})
 
+    async def test_bar_effects_reach_device_for_all_content_actions(self):
+        position = {"x": 0, "y": 7, "x2": 31, "y2": 7}
+        bar = {
+            "position": position,
+            "color": "#00AAFF",
+            "gradient_end": "#FF0088",
+            "gradient_direction": "right_to_left",
+            "gradient_cycle_ms": 2400.0,
+            "pixel_colors": [None, "#FFFFFF"],
+        }
+        expected = {
+            "position": position,
+            "hexColor": "#00AAFF",
+            "gradientEnd": "#FF0088",
+            "gradientDirection": "rightToLeft",
+            "gradientCycleMs": 2400,
+            "pixelColors": [None, "#FFFFFF"],
+        }
+        for action in ("show_message", "show_alert", "set_screen"):
+            with self.subTest(action=action):
+                data = {"bars": [bar, {"position": position, "rainbow": True}]}
+                if action == "show_message":
+                    data.update(message="Hello", scroll="off")
+                if action == "set_screen":
+                    data.update(name="bars", show=True)
+                schema = vol.Schema(services.ACTION_SCHEMAS[action])
+                await getattr(self.light, "async_" + action)(**schema(data))
+                if action == "set_screen":
+                    await self.light.async_show_screen("bars")
+                payload = self.ws.sent[-1]["setScreen"]
+                self.assertEqual(payload["bars"][0], expected)
+                self.assertIs(type(payload["bars"][0]["gradientCycleMs"]), int)
+                self.assertEqual(
+                    payload["bars"][1],
+                    {"position": position, "hexColor": "#FFFFFF", "rainbow": True},
+                )
+                self.assertEqual("text" in payload, action == "show_message")
+                await self.light.async_stop_playlist()
+
+                for field, value in (
+                    ("position", {**position, "x2": True}),
+                    ("position", {"x": 0, "y": 0}),
+                    ("gradient_end", "red"),
+                    ("gradient_direction", "diagonal"),
+                    ("gradient_cycle_ms", 249),
+                    ("gradient_cycle_ms", 500.5),
+                    ("pixel_colors", [None] * 65),
+                ):
+                    with self.assertRaises(vol.Invalid):
+                        schema({**data, "bars": [{**bar, field: value}]})
+                with self.assertRaises(vol.Invalid):
+                    schema({**data, "bars": [bar] * 33})
+
+    async def test_advanced_bar_payloads_validate_and_keep_wire_fields(self):
+        bar = {
+            "position": {"x": -32768, "y": 7, "x2": 31, "y2": 7},
+            "color": {"r": 0, "g": 128, "b": 255},
+            "rainbow": True,
+            "gradientCycleMs": 2400,
+            "pixelColors": [None, "#FFFFFF"],
+        }
+        screen = {"bar": bar, "bars": [{**bar, "gradientDirection": "leftToRight"}]}
+        await self.light.async_show_alert(screen=screen)
+        self.assertEqual(self.ws.sent[-1]["setScreen"], screen)
+        sent = list(self.ws.sent)
+        for invalid in (
+            {"bar": {**bar, "gradientCycleMs": True}},
+            {"bars": [{**bar, "position": {"x": 1}}]},
+            {"bars": [{**bar, "pixelColors": ["white"]}]},
+            {"bar": bar, "bars": [bar] * 32},
+        ):
+            with self.assertRaises(HAError):
+                await self.light.async_show_alert(screen=invalid)
+        for options in ({"screen": screen}, {"clock": True}):
+            with self.assertRaises(HAError):
+                await self.light.async_show_alert(
+                    bars=[{"position": bar["position"]}], **options
+                )
+        self.assertEqual(self.ws.sent, sent)
+
     async def test_ambiguous_or_empty_content_does_not_send(self):
         for action in ("show_alert", "set_screen"):
             schema = vol.Schema(services.ACTION_SCHEMAS[action])

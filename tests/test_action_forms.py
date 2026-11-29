@@ -50,6 +50,10 @@ class ActionFormTests(unittest.TestCase):
             self.assertIn("transition_bitmap", fields["transition_options"]["fields"])
             self.assertNotIn("screen", fields)
             self.assertTrue(fields["advanced_options"]["collapsed"])
+            bars = fields["bar_options"]["fields"]["bars"]
+            self.assertEqual(bars["selector"], {"object": None})
+            example = services.BARS(json.loads(bars["example"]))
+            self.assertEqual(example[0]["gradient_cycle_ms"], 2400)
         self.assertEqual(
             descriptions["set_playlist"]["fields"]["screens"]["selector"],
             {"text": {"multiple": True}},

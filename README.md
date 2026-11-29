@@ -261,6 +261,37 @@ In **Start playlist**, add the saved display names individually in the desired o
 
 The examples below are optional for users who prefer YAML.
 
+### Show bars with color effects
+
+With PixelIt firmware that supports bar color effects, open **Bar effects**
+and enter a YAML list under **Bars**. This works in **Show message**, **Show
+alert**, and **Set screen**. A saved screen or an alert can also show bars on
+their own. When combining bars with text, turn scrolling off to keep the bars
+visible.
+
+```yaml
+action: pixelit.set_screen
+target:
+  entity_id: light.your_pixelit_display
+data:
+  name: colored_bar
+  bars:
+    - position: {x: 0, y: 7, x2: 31, y2: 7}
+      color: "#00AAFF"
+      gradient_end: "#FF0088"
+      gradient_direction: left_to_right
+      gradient_cycle_ms: 2400
+      pixel_colors: [null, "#FFFFFF"]
+```
+
+Use the same eight directions as for text. Leave the direction unset for
+start-to-end coloring. Set `rainbow: true` for a rainbow, or leave both
+`gradient_end` and `rainbow` unset for a solid color. A cycle takes
+250–60,000 ms. Individual LED overrides in `pixel_colors` count from the
+line's start, up to 64 entries. Use `null` to keep an LED's regular color.
+Each screen supports up to 32 bars, subject to the display's payload budget.
+You can also import firmware-format `bar` or `bars` through **Advanced → Screen**.
+
 ### Send a message with an icon
 
 Choose an icon in the PixelIt gallery and copy its numeric ID. Set `icon` to that
