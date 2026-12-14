@@ -283,7 +283,7 @@
         },
         "screen": {
           "name": "Custom screen (YAML)",
-          "description": "Only for complex displays. Use instead of message or clock. Existing screen objects remain supported."
+          "description": "Use instead of message or clock. Set text options such as scrollTextDelay directly under screen.text."
         },
         "show": {
           "name": "Play in playlist",
@@ -323,7 +323,7 @@
         },
         "scroll_delay": {
           "name": "Scroll speed",
-          "description": "Milliseconds per pixel step. Lower values scroll faster. Leave blank to use the device default."
+          "description": "Applies to messages. Milliseconds per pixel step. Lower values scroll faster. For a custom screen, use screen.text.scrollTextDelay."
         },
         "large_font": {
           "name": "Large font",
@@ -418,7 +418,7 @@
       "fields": {
         "screen": {
           "name": "Custom screen (YAML)",
-          "description": "Only for complex displays. Use instead of message or clock. Existing screen objects remain supported."
+          "description": "Use instead of message or clock. Set text options such as scrollTextDelay directly under screen.text."
         },
         "duration": {
           "name": "Display duration",
@@ -454,7 +454,7 @@
         },
         "scroll_delay": {
           "name": "Scroll speed",
-          "description": "Milliseconds per pixel step. Lower values scroll faster. Leave blank to use the device default."
+          "description": "Applies to messages. Milliseconds per pixel step. Lower values scroll faster. For a custom screen, use screen.text.scrollTextDelay."
         },
         "large_font": {
           "name": "Large font",

@@ -283,7 +283,7 @@
         },
         "screen": {
           "name": "Eigener Screen (YAML)",
-          "description": "Nur für komplexe Anzeigen. Alternativ zu Nachricht oder Uhr verwenden. Bestehende Screen-Objekte bleiben unterstützt."
+          "description": "Alternativ zu Nachricht oder Uhr verwenden. Textoptionen wie scrollTextDelay direkt unter screen.text setzen."
         },
         "show": {
           "name": "In Playlist abspielen",
@@ -323,7 +323,7 @@
         },
         "scroll_delay": {
           "name": "Scrollgeschwindigkeit",
-          "description": "Millisekunden pro Pixelschritt. Kleinere Werte scrollen schneller. Leer lassen, um den Gerätestandard zu verwenden."
+          "description": "Gilt für Nachrichten. Millisekunden pro Pixelschritt. Kleinere Werte scrollen schneller. Bei einem eigenen Screen screen.text.scrollTextDelay setzen."
         },
         "large_font": {
           "name": "Große Schrift",
@@ -418,7 +418,7 @@
       "fields": {
         "screen": {
           "name": "Eigener Screen (YAML)",
-          "description": "Nur für komplexe Anzeigen. Alternativ zu Nachricht oder Uhr verwenden. Bestehende Screen-Objekte bleiben unterstützt."
+          "description": "Alternativ zu Nachricht oder Uhr verwenden. Textoptionen wie scrollTextDelay direkt unter screen.text setzen."
         },
         "duration": {
           "name": "Anzeigedauer",
@@ -454,7 +454,7 @@
         },
         "scroll_delay": {
           "name": "Scrollgeschwindigkeit",
-          "description": "Millisekunden pro Pixelschritt. Kleinere Werte scrollen schneller. Leer lassen, um den Gerätestandard zu verwenden."
+          "description": "Gilt für Nachrichten. Millisekunden pro Pixelschritt. Kleinere Werte scrollen schneller. Bei einem eigenen Screen screen.text.scrollTextDelay setzen."
         },
         "large_font": {
           "name": "Große Schrift",

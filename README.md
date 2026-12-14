@@ -241,6 +241,8 @@ clock instead.
 **Text appearance** contains text color, scrolling, font size and centering.
 Set **Scroll speed** (YAML: `scroll_delay`) to 10–10,000 milliseconds per pixel
 step. Lower values scroll faster. Leave it blank to use the display default.
+For a **Custom screen (YAML)**, set the speed with `scrollTextDelay` under
+`screen.text`. The separate **Scroll speed** field applies to messages.
 **Icon animation** contains frame timing, back-and-forth playback and loop count.
 **Transition** contains the effect and its optional Gallery image. The custom
 screen editor is under **Advanced**.
